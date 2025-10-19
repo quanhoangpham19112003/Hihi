@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quà Tặng Tình Yêu - Gửi Tặng Như Hoa ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a0031, #a30050, #d6006e);
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .sparkle-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .gift-container {
+            padding: 20px;
+            max-width: 95vw; 
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .gift-container.active {
+            opacity: 1;
+        }
+        
+        /* MÀN HÌNH CHÀO MỪNG (SPLASH SCREEN) */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6a0031, #a30050, #d6006e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 1;
+            transition: opacity 1.5s ease-out; /* Giảm thời gian Fade Out */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #splash-text {
+            font-size: 6vw;
+            color: #ffc0cb;
+            /* Hiệu ứng nhấp nháy/neon pulse */
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+            max-width: 90%;
+            opacity: 0; /* Ẩn ban đầu để tạo hiệu ứng Fade In */
+            animation: 
+                splash-in 1s ease-out forwards, /* Hiệu ứng Fade In lúc đầu */
+                neon-pulse 1.5s infinite alternate 1s; /* Hiệu ứng nhấp nháy sau 1s */
+        }
+        
+        @keyframes splash-in {
+            to { opacity: 1; }
+        }
+
+        /* Dùng lại animation neon-pulse cho splash text */
+        @keyframes neon-pulse {
+            0% { text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff; }
+            100% { text-shadow: 0 0 15px #fff, 0 0 30px #ff00ff, 0 0 50px #ff00ff; }
+        }
+        
+        /* CSS cho các phần còn lại */
+        #photo-display {
+            width: 90vw;
+            height: 90vw;
+            overflow: hidden;
+            border: 10px solid #fff0f5;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 1), 0 0 20px rgba(255, 255, 255, 0.8);
+            border-radius: 15px; 
+            margin: 10px auto 20px;
+            position: relative;
+            transform: scale(1);
+            transition: transform 0.5s;
+            animation: breathe 3s infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); box-shadow: 0 0 40px rgba(255, 105, 180, 1); }
+            100% { transform: scale(1.02); box-shadow: 0 0 60px rgba(255, 105, 180, 1.5); }
+        }
+
+        #photo-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #photo-display img.active {
+            opacity: 1;
+        }
+
+        .name {
+            font-size: 8vw;
+            color: #ffc0cb;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff;
+            margin-bottom: 5px;
+            animation: neon-pulse 1.5s infinite alternate;
+        }
+
+        .message-container {
+            height: 80px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .message {
+            position: absolute;
+            font-size: 4.5vw;
+            font-weight: 700;
+            color: #ffedf5;
+            text-shadow: 0 0 8px #d81b60, 0 0 15px #d81b60;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            text-align: center;
+            padding: 0 5px; 
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+        
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: white;
+            opacity: 0;
+            animation: sparkle-move linear infinite;
+            box-shadow: 0 0 5px #ffc0cb;
+        }
+
+        @keyframes sparkle-move {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-overlay"></div>
+    
+    <div id="splash-screen">
+        <div id="splash-text">Hì Hì, cái này anh làm bằng AI nên không được đẹp lắm ^^, em xem nha</div>
+    </div>
+
+    <div class="gift-container" id="gift-container">
+        <div class="name">❤️Send to my darling❤️</div>
+        
+        <div id="photo-display">
+        </div>
+        
+        <div class="message-container">
+            <div class="message" id="greeting-message"></div>
+        </div>
+    </div>
+
+    <script>
+        const gifts = [
+            { photo: 'anh1.jpg', message: 'Chúc 20/10 cô gái hay nhõng nhẽo của anh .' },
+            { photo: 'anh2.jpg', message: 'Chúc em luôn vui vẻ và hạnh phúc với mọi quyết định em chọn.' },
+            { photo: 'anh3.jpg', message: 'Và anh nè.' },
+            { photo: 'anh4.jpg', message: 'Anh sẽ luôn luôn đồng hành cùng em <3.' }
+        ];
+
+        let currentGiftIndex = 0;
+        const photoDisplay = document.getElementById('photo-display');
+        const messageElement = document.getElementById('greeting-message');
+        const giftContainer = document.getElementById('gift-container');
+        const splashScreen = document.getElementById('splash-screen');
+        
+        // CÁC HẰNG SỐ ĐÃ ĐIỀU CHỈNH
+        const initialWait = 3500; // Thời gian chờ trên màn hình splash (1s Fade In + 2.5s nhấp nháy)
+        const transitionTime = 4000;
+        const fadeDuration = 1000;
+
+        gifts.forEach((gift, index) => {
+            const img = document.createElement('img');
+            img.src = gift.photo;
+            img.alt = `Photo ${index + 1}`;
+            img.id = `img-${index}`;
+            photoDisplay.appendChild(img);
+        });
+
+        const imageElements = photoDisplay.querySelectorAll('img');
+
+        function updateGift() {
+            imageElements[currentGiftIndex].classList.remove('active');
+            messageElement.classList.remove('show');
+            
+            setTimeout(() => {
+                currentGiftIndex = (currentGiftIndex + 1) % gifts.length;
+                const nextGift = gifts[currentGiftIndex];
+                
+                messageElement.textContent = nextGift.message;
+
+                imageElements[currentGiftIndex].classList.add('active');
+                messageElement.classList.add('show');
+            }, fadeDuration);
+        }
+
+        function initializeDisplay() {
+            // 1. Chờ 3.5 giây để người xem đọc và thấy hiệu ứng nhấp nháy
+            setTimeout(() => {
+                splashScreen.classList.add('hidden'); // Bắt đầu Fade Out (1.5s)
+            }, initialWait); 
+
+            // 2. Chờ thời gian Fade Out hoàn tất (3.5s + 1.5s = 5s), hiển thị nội dung chính
+            setTimeout(() => {
+                giftContainer.classList.add('active');
+
+                if (imageElements.length > 0) {
+                    imageElements[0].classList.add('active');
+                    messageElement.textContent = gifts[0].message;
+                    messageElement.classList.add('show');
+                    
+                    setInterval(updateGift, transitionTime);
+                }
+            }, initialWait + 1500); // 1500ms là thời gian transition của splash-screen.hidden
+        }
+        
+        // Khởi động toàn bộ quá trình
+        initializeDisplay();
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            document.querySelector('.sparkle-overlay').appendChild(sparkle);
+
+            const size = Math.random() * 3 + 1;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${Math.random() * 100}vw`;
+            sparkle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+            sparkle.style.animationDelay = `-${Math.random() * 10}s`;
+            
+            setTimeout(() => sparkle.remove(), 15000); 
+        }
+        
+        for (let i = 0; i < 50; i++) {
+            createSparkle();
+        }
+        setInterval(createSparkle, 500);
+    </script>
+</body>
+</html>
